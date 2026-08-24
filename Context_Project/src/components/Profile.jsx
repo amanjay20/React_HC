@@ -6,6 +6,7 @@ function Profile() {
   return (
     <div>
         <p>{user?.username}</p>
+        <p>{user?.password}</p>
     </div>
   )
 }

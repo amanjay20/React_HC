@@ -11,7 +11,7 @@ function App() {
   const [todos, setTodos] = useState([])
 
   const addTodo = (todo) => {
-    setTodos((prev) => [{ id: Date.now, ...todo }, ...prev])
+    setTodos((prev) => [{ id: Date.now(), ...todo }, ...prev])
   }
 
   const updateTodo = (id, todo) => {
@@ -31,11 +31,12 @@ function App() {
     if (todos && todos.length > 0) {
       setTodos(todos)
     }
+    console.log(todos)
 
   }, [])
 
   useEffect( ()=>{
-    localStorage.getItem("todos" , JSON.stringify(todos))
+    localStorage.setItem("todos" , JSON.stringify(todos))
   },[todos])
 
 
@@ -52,7 +53,7 @@ function App() {
           <div className="flex flex-wrap gap-y-3">
             {/*Loop and Add TodoItem here */}
             {todos.map( (todo)=>(
-              <div key={todo.id}
+              <div key  = {todo.id}
               className='w-full'>
                 <TodoItem todo={todo} />
               </div>

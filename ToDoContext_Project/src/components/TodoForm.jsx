@@ -9,6 +9,7 @@ function TodoForm() {
         e.preventDefault()
         if (!todo) return
         addTodo({todo , completed:false})
+        console.log(todo)
         setTodo("")
     }
 
