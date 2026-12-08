@@ -1,71 +1,98 @@
+/* eslint-disable no-unused-vars */
 
 import { useState } from 'react'
 import './App.css'
+import Todo from './components/Todo'
+import TodoForm from './components/TodoForm'
 
 function App() {
-  const [email, setemail] = useState("");
-  const [password,setPassword] = useState("")
-  const [name, setName] = useState("")
-  const [phone,setPhone] = useState("")
-  const handleSubmit = (e) =>{
-    e.preventDefault()
-    console.log(name)
-    console.log(phone)
-    console.log(email)
-    console.log(password)
-    setName("")
-    setPhone("")
-    setemail("")
-    setPassword("")
+ const [todos , setTodos] = useState([])
+  const [editText, setEditText] = useState("")
+  const [editingId, setEditingId] = useState(null)
+  const [error,setError] = useState("")
+ 
 
+  
+
+
+const addtodo = (todo) => {
+  if (todo.name.trim()==="") {
+    return
   }
+  setTodos( (prev)=> [todo,...prev])
+}
+
+const deleteTodo = (idtodelete) => {
+  setTodos( prev => prev.filter( todo => todo.id !== idtodelete))
+}
+
+const toggleTodo = (idtoToggle) =>{
+  setTodos( (prev)=>{
+    return prev.map( (todo)=> 
+      todo.id === idtoToggle 
+    ? 
+    {
+      ...todo,
+      completed : !todo.completed
+    }
+    : todo)
+  })
+}
+
+const startEdit = ( todo ) =>{
+  setError("")
+  setEditingId(todo.id)
+  setEditText(todo.name)
+}
+
+const saveEdit = (idtoEdit)=>{
+if (editText.trim()===""){
+  setError("Can't save empty text")
+  return
+}
+
+  setTodos( (prev)=>
+    prev.map( (todo)=>
+      todo.id === idtoEdit
+      ? {...todo,name: editText.trim()}
+      : todo
+    ))
+    setEditingId(null)
+    setEditText("")
+    setError("")
+}
+
+const cancelEdit = ()=> {
+  setEditingId(null)
+  setEditText("")
+
+}
+
+ 
+
+
+ console.log(todos)
+ 
+
+  
 
   return (
     <>
-    <form onSubmit={handleSubmit}>
-      <input
-        placeholder='Name'
-        value={name}
-        onChange={(e) => {
-          setName(e.target.value);
-
-        }}
-        
-      />
-      <br />
-      <input
-        placeholder='Email'
-        value={email}
-        onChange={(e) => {
-          setemail(e.target.value);
-
-        }}
-        
-      />
-      <br />
-      <input
-        placeholder='Phone'
-        value={phone}
-        onChange={(e) => {
-          setPhone(e.target.value);
-
-        }}
-        
-      />
-      <br />
-      <input type="text"
-      placeholder='Password'
-      value={password}
-      onChange={(e)=> setPassword(e.target.value)} />
-      <br />
-      <button disabled={email.trim()==="" 
-      || password.trim()==="" 
-      || name.trim()==="" 
-      || phone.length<10
-      || phone.length>10}
-      >Submit</button>
-
-    </form>
+      <TodoForm addtodo={addtodo}/>
+      <Todo 
+      todos={todos}
+      deleteTodo = {deleteTodo}
+      toggleTodo = {toggleTodo}
+      editText = {editText}
+      setEditText = {setEditText}
+      editingId = {editingId}
+      setEditingId ={setEditingId}
+      startEdit = {startEdit}
+      saveEdit = {saveEdit}
+      cancelEdit = {cancelEdit}
+      error={error}
+      setError={setError}
+       />
       
     </>
 

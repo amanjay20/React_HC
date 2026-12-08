@@ -8,7 +8,6 @@ function App() {
     id: 3,
     name: "car",
     price: 50000,
-    quantity:1
   };
 
   

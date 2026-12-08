@@ -18,7 +18,7 @@ const cartSlice = createSlice({
             }
             else {
                 const product = action.payload
-                state.cart.push({ ...product, quantity: 1 })
+                state.cart.push({ ...product, quantity: 2 })
 
             }
         },
@@ -33,7 +33,7 @@ const cartSlice = createSlice({
             else {
                 state.cart = state.cart.filter((product) => product.id !== action.payload)
             }
-        }, 
+        },
         increaseQuantity: (state, action) => {
             const existingProduct = state.cart.find((product) => product.id === action.payload)
             existingProduct.quantity += 1
@@ -41,6 +41,20 @@ const cartSlice = createSlice({
     }
 })
 
-export const { addToCart, removeFromCart, decreaseQuantity , increaseQuantity } = cartSlice.actions
+export const selectCart = (state) => state.cart.cart
+
+
+export const selectCartTotal = (state) => {
+    return state.cart.cart.reduce((acc, product) => {
+        return acc + product.price * product.quantity
+    }, 0)
+}
+
+export const selectCartItemCount = (state) => {
+    return state.cart.cart.reduce( (acc,product)=>{
+        return acc + product.quantity
+    } , 0 )
+};
+export const { addToCart, removeFromCart, decreaseQuantity, increaseQuantity } = cartSlice.actions
 
 export default cartSlice.reducer

@@ -1,12 +1,20 @@
 import { useSelector , useDispatch } from 'react-redux' 
-import { decreaseQuantity, increaseQuantity, removeFromCart } from '../features/cart/cartSlice'
+import { decreaseQuantity, increaseQuantity, removeFromCart, selectCart, selectCartItemCount, selectCartTotal } from '../features/cart/cartSlice'
 
 
 function Cart() {
 
     const dispatch  = useDispatch()
 
-    const cart = useSelector(state => state.cart.cart)
+    const cart = useSelector(selectCart)
+
+    const total = useSelector(selectCartTotal)
+
+    const itemcount = useSelector(selectCartItemCount)
+
+    // const total = cart.reduce((acc, product) => {
+    // return acc + (product.quantity * product.price);
+    // }, 0);
 
     console.log(cart)
   return (
@@ -28,8 +36,14 @@ function Cart() {
           <button onClick={()=> dispatch(removeFromCart(product.id))}>
             Remove
           </button>
+          <button >
+            Individual total: {product.quantity * product.price} 
+          </button>
+          
         </div> 
+        
       ))}
+      <div>Total : {total} </div>
     </div>
   )
 }
